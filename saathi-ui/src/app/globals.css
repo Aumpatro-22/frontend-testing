@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme {
+  /* ═══════════════════════════════════════
+     WARM CREAM PALETTE
+     Inspired by linen, ivory, and sage —
+     clinical warmth, not clinical coldness.
+     ═══════════════════════════════════════ */
+
+  /* Core brand — softened indigo/plum */
+  --color-primary:       #6B5ACF;
+  --color-primary-light: #9B8EE0;
+  --color-primary-dark:  #4D3FAA;
+
+  /* Warm terracotta instead of electric orange */
+  --color-secondary:       #C9845A;
+  --color-secondary-light: #D9A07A;
+
+  /* Muted, dusty accents */
+  --color-accent-pink:    #B5637A;  /* dusty rose */
+  --color-accent-cyan:    #5890A6;  /* slate teal */
+  --color-accent-emerald: #5D9476;  /* sage green */
+  --color-accent-violet:  #9478C0;  /* soft lavender */
+
+  /* Cream surfaces */
+  --color-surface:         #FAF8F4;  /* warm cream */
+  --color-surface-warm:    #F5EFE6;  /* warm ivory */
+  --color-surface-cool:    #F0EDF8;  /* pale lavender */
+  --color-surface-lavender:#EDE9F6;
+
+  /* Warm dark text */
+  --color-text-primary:   #281D34;   /* warm near-black */
+  --color-text-secondary: #6B606E;   /* warm medium */
+  --color-text-muted:     #A49CAC;   /* warm subtle */
+
+  --font-headline: var(--font-newsreader);
+  --font-body:     var(--font-inter);
+  --font-label:    var(--font-inter);
+}
+
+@layer base {
+  body {
+    background-color: #FAF8F4;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6, .serif-text {
+    font-family: var(--font-headline);
+    text-wrap: balance;
+    font-weight: 300;
+    font-variation-settings: 'opsz' 32, 'wght' 300;
+  }
+
+  h1 { font-variation-settings: 'opsz' 72, 'wght' 200; }
+  h2 { font-variation-settings: 'opsz' 48, 'wght' 250; }
+  h3 { font-variation-settings: 'opsz' 24, 'wght' 300; }
+  h4, h5, h6 { font-variation-settings: 'opsz' 14, 'wght' 400; }
+}
+
+/* ════════════════════════════════════════════
+   KEYFRAMES
+   ════════════════════════════════════════════ */
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-18px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-26px) rotate(2deg); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%       { opacity: 0.8;  transform: scale(1.06); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shimmer-sweep {
+  0%   { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(250%)  skewX(-15deg); }
+}
+
+/* ════════════════════════════════════════════
+   ANIMATION UTILITIES
+   ════════════════════════════════════════════ */
+.animate-gradient   { background-size: 200% 200%; animation: gradient-shift 7s ease-in-out infinite; }
+.animate-float      { animation: float 7s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 10s ease-in-out infinite; }
+.animate-pulse-soft { animation: pulse-soft 5s ease-in-out infinite; }
+.animate-spin-slow  { animation: spin-slow 22s linear infinite; }
+
+/* ════════════════════════════════════════════
+   GRADIENT TEXT  (warm plum → dusty rose)
+   ════════════════════════════════════════════ */
+.gradient-text {
+  background: linear-gradient(135deg, #6B5ACF, #B5637A, #C9845A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, #6B5ACF, #5890A6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ════════════════════════════════════════════
+   MESH GRADIENTS  (warm / muted)
+   ════════════════════════════════════════════ */
+.mesh-bg-1 {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(107,90,207,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 10%, rgba(148,120,192,0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 60% 80%, rgba(181,99,122,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 80%, rgba(88,144,166,0.09) 0%, transparent 45%),
+    #FAF8F4;
+}
+
+.mesh-bg-dark {
+  background:
+    radial-gradient(ellipse at 15% 30%, rgba(107,90,207,0.45) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(148,120,192,0.35) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 90%, rgba(181,99,122,0.30) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 60%, rgba(201,132,90,0.18) 0%, transparent 40%),
+    #110C1A;
+}
+
+/* ════════════════════════════════════════════
+   OPTICAL MATERIALITY
+   ════════════════════════════════════════════ */
+
+/* Noise: single GPU layer in layout.tsx */
+.noise-bg { position: relative; }
+
+/* Scroll-linked glass refraction */
+.glass-bright {
+  background: rgba(250, 248, 244, 0.72);
+  backdrop-filter:
+    blur(var(--glass-blur, 20px))
+    saturate(var(--glass-sat, 160%))
+    brightness(var(--glass-brightness, 1.02));
+  -webkit-backdrop-filter:
+    blur(var(--glass-blur, 20px))
+    saturate(var(--glass-sat, 160%))
+    brightness(var(--glass-brightness, 1.02));
+  border: 1px solid rgba(107, 90, 207, 0.10);
+  box-shadow: 0 8px 32px rgba(40, 29, 52, 0.05), inset 0 1px 0 rgba(255,255,255,0.85);
+  transition: backdrop-filter 0.1s linear;
+}
+
+.glass-dark {
+  background: rgba(17, 12, 26, 0.62);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* Shimmer button sweep */
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -60%;
+  width: 35%; height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  transform: skewX(-15deg);
+  animation: shimmer-sweep 4s ease-in-out infinite;
+}
+
+/* ════════════════════════════════════════════
+   ORB
+   ════════════════════════════════════════════ */
+.orb {
+  border-radius: 9999px;
+  filter: blur(90px);
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ════════════════════════════════════════════
+   3D TILT
+   ════════════════════════════════════════════ */
+.tilt-card {
+  transform-style: preserve-3d;
+  perspective: 800px;
+  will-change: transform;
+}
+
+/* ════════════════════════════════════════════
+   GLOW (warmed down)
+   ════════════════════════════════════════════ */
+.glow-purple { box-shadow: 0 0 28px rgba(107,90,207,0.22), 0 0 60px rgba(107,90,207,0.08); }
+.glow-pink   { box-shadow: 0 0 28px rgba(181,99,122,0.22), 0 0 60px rgba(181,99,122,0.08); }
+.glow-orange { box-shadow: 0 0 28px rgba(201,132,90,0.22), 0 0 60px rgba(201,132,90,0.08); }
+
+/* ════════════════════════════════════════════
+   MASK
+   ════════════════════════════════════════════ */
+.mask-radial-fade {
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+.mask-bottom-fade {
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+}
+
+/* ════════════════════════════════════════════
+   SCROLLBAR
+   ════════════════════════════════════════════ */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: #F5EFE6; }
+::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #9B8EE0, #B5637A); border-radius: 999px; }
+
+::selection { background: rgba(107, 90, 207, 0.12); color: #281D34; }

@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.vercel/
+build/
+.env*
+*.pem
+.DS_Store
